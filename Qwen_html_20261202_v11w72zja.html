@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>انضم إلى فريق NEXUS | اصنع المستقبل التقني معنا</title>
+    <meta name="description" content="انضم إلى فريق NEXUS - شركة تقنية ناشئة متخصصة في تطوير الويب، الألعاب، وحلول الذكاء الاصطناعي">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'nexus': {
+                            900: '#0a0e1a',
+                            800: '#0f172a',
+                            700: '#1e293b',
+                            600: '#334155',
+                            500: '#475569',
+                        },
+                        'cyan': {
+                            400: '#22d3ee',
+                            500: '#06b6d4',
+                            600: '#0891b2',
+                        },
+                        'violet': {
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                        }
+                    },
+                    fontFamily: {
+                        'tajawal': ['Tajawal', 'sans-serif'],
+                        'cairo': ['Cairo', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'slide-up': 'slideUp 0.8s ease-out forwards',
+                        'gradient': 'gradient 8s ease infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        * {
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background: #0a0e1a;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        
+        /* ---------- الخلفية المتحركة ---------- */
+        .hero-bg {
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(6, 182, 212, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.05) 0%, transparent 70%),
+                #0a0e1a;
+            position: relative;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(139, 92, 246, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.08) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+        }
+        
+        /* ---------- النص المتدرج ---------- */
+        .gradient-text {
+            background: linear-gradient(135deg, #22d3ee 0%, #8b5cf6 50%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradient 8s ease infinite;
+        }
+        
+        @keyframes gradient {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* ---------- تأثير الزجاج (Glassmorphism) ---------- */
+        .glass {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(139, 92, 246, 0.15);
+        }
+        
+        .glass-hover:hover {
+            background: rgba(30, 41, 59, 0.6);
+            border-color: rgba(34, 211, 238, 0.4);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(139, 92, 246, 0.2);
+        }
+        
+        /* ---------- الأشكال المتحركة ---------- */
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.3;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+        
+        /* ---------- بطاقات الوظائف ---------- */
+        .job-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .job-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.1), transparent);
+            transition: right 0.6s ease;
+        }
+        
+        .job-card:hover::before {
+            right: 100%;
+        }
+        
+        .job-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(34, 211, 238, 0.5);
+            box-shadow: 
+                0 25px 50px rgba(139, 92, 246, 0.25),
+                0 0 40px rgba(34, 211, 238, 0.15);
+        }
+        
+        .job-card:hover .job-icon {
+            transform: rotate(-10deg) scale(1.15);
+            color: #22d3ee;
+        }
+        
+        .job-icon {
+            transition: all 0.4s ease;
+        }
+        
+        /* ---------- الأزرار ---------- */
+        .btn-primary {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #8b5cf6, #06b6d4);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+            transition: right 0.4s ease;
+        }
+        
+        .btn-primary:hover::before {
+            right: 0;
+        }
+        
+        .btn-primary span,
+        .btn-primary i {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.4);
+        }
+        
+        .btn-outline {
+            border: 2px solid rgba(139, 92, 246, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline:hover {
+            background: rgba(139, 92, 246, 0.1);
+            border-color: #a78bfa;
+            transform: translateY(-3px);
+        }
+        
+        /* ---------- حقول النموذج ---------- */
+        .form-input {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            transition: all 0.3s ease;
+            color: #e2e8f0;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #22d3ee;
+            background: rgba(15, 23, 42, 0.8);
+            box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.15);
+        }
+        
+        .form-input::placeholder {
+            color: #64748b;
+        }
+        
+        /* ---------- شارة التخصص ---------- */
+        .badge {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(6, 182, 212, 0.2));
+            border: 1px solid rgba(139, 92, 246, 0.3);
+        }
+        
+        /* ---------- شريط التمرير المخصص ---------- */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0a0e1a;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #8b5cf6, #06b6d4);
+            border-radius: 5px;
+        }
+        
+        /* ---------- تأثيرات الظهور ---------- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* ---------- رسالة النجاح ---------- */
+        .success-message {
+            animation: successPop 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        
+        @keyframes successPop {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* ---------- خط زخرفي للعناوين ---------- */
+        .section-title-line {
+            background: linear-gradient(90deg, transparent, #8b5cf6, #06b6d4, transparent);
+            height: 2px;
+        }
+        
+        /* ---------- تأثير الـ glow ---------- */
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+        }
+        
+        /* ---------- شريط التنقل ---------- */
+        .nav-scrolled {
+            background: rgba(10, 14, 26, 0.95) !important;
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
+        }
+        
+        /* ---------- شارة "عن بُعد" ---------- */
+        .remote-badge {
+            background: linear-gradient(135deg, #10b981, #059669);
+            animation: pulse-green 2s infinite;
+        }
+        
+        @keyframes pulse-green {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+            50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+        }
+        
+        /* ---------- استجابة الموبايل ---------- */
+        @media (max-width: 768px) {
+            .gradient-text {
+                font-size: 2.5rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- ========== شريط التنقل ========== -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-4">
+            <div class="glass rounded-2xl px-6 py-3 flex justify-between items-center">
+                <!-- الشعار -->
+                <a href="index.html" class="flex items-center space-x-3 space-x-reverse group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-cyan-400 flex items-center justify-center group-hover:rotate-12 transition-transform duration-300">
+                        <i class="fas fa-cube text-white text-lg"></i>
+                    </div>
+                    <span class="text-xl font-bold text-white">NEXUS</span>
+                </a>
+                
+                <!-- روابط سطح المكتب -->
+                <ul class="hidden md:flex items-center space-x-6 space-x-reverse text-sm">
+                    <li><a href="index.html" class="text-slate-300 hover:text-cyan-400 transition flex items-center">
+                        <i class="fas fa-home ml-2"></i> الرئيسية
+                    </a></li>
+                    <li><a href="#culture" class="text-slate-300 hover:text-cyan-400 transition">ثقافة العمل</a></li>
+                    <li><a href="#jobs" class="text-slate-300 hover:text-cyan-400 transition">الوظائف</a></li>
+                    <li><a href="#apply" class="text-slate-300 hover:text-cyan-400 transition">التقديم</a></li>
+                </ul>
+                
+                <!-- زر التقديم -->
+                <a href="#apply" class="hidden md:inline-flex btn-primary text-white font-bold py-2 px-5 rounded-xl text-sm">
+                    <span>قدّم الآن</span>
+                    <i class="fas fa-arrow-left mr-2"></i>
+                </a>
+                
+                <!-- زر الموبايل -->
+                <button id="mobileMenuBtn" class="md:hidden text-white text-2xl">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <!-- قائمة الموبايل -->
+            <div id="mobileMenu" class="hidden md:hidden mt-3 glass rounded-2xl p-4 space-y-3">
+                <a href="index.html" class="block text-slate-300 hover:text-cyan-400 py-2">
+                    <i class="fas fa-home ml-2"></i> الرئيسية
+                </a>
+                <a href="#culture" class="block text-slate-300 hover:text-cyan-400 py-2">ثقافة العمل</a>
+                <a href="#jobs" class="block text-slate-300 hover:text-cyan-400 py-2">الوظائف</a>
+                <a href="#apply" class="block text-slate-300 hover:text-cyan-400 py-2">التقديم</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ========== القسم الرئيسي - Hero ========== -->
+    <section class="hero-bg min-h-screen flex items-center justify-center pt-24 pb-16 relative overflow-hidden">
+        <!-- الأشكال المتحركة -->
+        <div class="floating-shape w-96 h-96 bg-violet-500 top-20 -right-20" style="animation-delay: 0s;"></div>
+        <div class="floating-shape w-80 h-80 bg-cyan-500 bottom-20 -left-20" style="animation-delay: 2s;"></div>
+        <div class="floating-shape w-64 h-64 bg-violet-600 top-1/2 left-1/3" style="animation-delay: 4s;"></div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="max-w-4xl mx-auto text-center">
+                <!-- شارة -->
+                <div class="reveal inline-flex items-center space-x-2 space-x-reverse badge px-5 py-2 rounded-full mb-8">
+                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                    <span class="text-sm text-slate-200">نبحث عن مواهب استثنائية</span>
+                </div>
+                
+                <!-- العنوان الرئيسي -->
+                <h1 class="reveal text-5xl md:text-7xl font-black mb-6 leading-tight">
+                    انضم إلى فريق <span class="gradient-text">NEXUS</span>
+                    <br>
+                    <span class="text-3xl md:text-5xl text-slate-300 font-bold">واصنع المستقبل معنا</span>
+                </h1>
+                
+                <!-- الوصف -->
+                <p class="reveal text-lg md:text-xl text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    نحن شركة تقنية ناشئة نبني حلولاً مبتكرة في تطوير الويب، الألعاب، والذكاء الاصطناعي.
+                    <br>
+                    إذا كنت شغوفاً بالتقنية ومبدعاً في مجالك، فنحن نريدك في فريقنا.
+                </p>
+                
+                <!-- الأزرار -->
+                <div class="reveal flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <a href="#jobs" class="btn-primary text-white font-bold py-4 px-8 rounded-xl text-lg inline-flex items-center">
+                        <span>تصفح الوظائف المتاحة</span>
+                        <i class="fas fa-briefcase mr-3"></i>
+                    </a>
+                    <a href="index.html" class="btn-outline text-white font-bold py-4 px-8 rounded-xl text-lg inline-flex items-center">
+                        <span>العودة للرئيسية</span>
+                        <i class="fas fa-arrow-right mr-3"></i>
+                    </a>
+                </div>
+                
+                <!-- إحصائيات -->
+                <div class="reveal grid grid-cols-3 gap-6 mt-16 max-w-2xl mx-auto">
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-black gradient-text">+15</div>
+                        <div class="text-sm text-slate-400 mt-1">مشروع منجز</div>
+                    </div>
+                    <div class="text-center border-r border-l border-slate-700">
+                        <div class="text-3xl md:text-4xl font-black gradient-text">∞</div>
+                        <div class="text-sm text-slate-400 mt-1">فرص إبداعية</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-black gradient-text">24/7</div>
+                        <div class="text-sm text-slate-400 mt-1">تعلم مستمر</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- سهم التمرير -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-slate-500 animate-bounce">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- ========== قسم ثقافة العمل ========== -->
+    <section id="culture" class="py-24 relative">
+        <div class="container mx-auto px-4">
+            <!-- عنوان القسم -->
+            <div class="text-center mb-16">
+                <div class="reveal inline-block badge px-4 py-1 rounded-full mb-4">
+                    <span class="text-sm text-cyan-400 font-semibold">لماذا NEXUS؟</span>
+                </div>
+                <h2 class="reveal text-4xl md:text-5xl font-black mb-4">
+                    ثقافة عمل <span class="gradient-text">استثنائية</span>
+                </h2>
+                <div class="reveal section-title-line w-24 mx-auto mb-4"></div>
+                <p class="reveal text-slate-400 text-lg max-w-2xl mx-auto">
+                    نؤمن بأن البيئة المحفزة هي أساس الإبداع، ولذلك نوفر لك كل ما تحتاجه للتألق
+                </p>
+            </div>
+            
+            <!-- بطاقات الثقافة -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- بطاقة 1: العمل عن بُعد -->
+                <div class="reveal glass glass-hover rounded-2xl p-8 transition-all duration-500">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-500 to-violet-700 flex items-center justify-center mb-6">
+                        <i class="fas fa-globe text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">العمل عن بُعد</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        اعمل من أي مكان في العالم. نؤمن بأن الإبداع لا يرتبط بمكان محدد.
+                    </p>
+                </div>
+                
+                <!-- بطاقة 2: بيئة إبداعية -->
+                <div class="reveal glass glass-hover rounded-2xl p-8 transition-all duration-500" style="transition-delay: 0.1s;">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500 to-cyan-700 flex items-center justify-center mb-6">
+                        <i class="fas fa-lightbulb text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">بيئة إبداعية</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        مساحة حرة للتجربة والابتكار. أفكارك مسموعة ولها تأثير حقيقي.
+                    </p>
+                </div>
+                
+                <!-- بطاقة 3: تقنيات حديثة -->
+                <div class="reveal glass glass-hover rounded-2xl p-8 transition-all duration-500" style="transition-delay: 0.2s;">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-500 to-cyan-500 flex items-center justify-center mb-6">
+                        <i class="fas fa-microchip text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">تقنيات حديثة</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        اعمل بأحدث الأدوات والتقنيات: AI، React، Unity، وأكثر.
+                    </p>
+                </div>
+                
+                <!-- بطاقة 4: نمو مستمر -->
+                <div class="reveal glass glass-hover rounded-2xl p-8 transition-all duration-500" style="transition-delay: 0.3s;">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-500 to-violet-500 flex items-center justify-center mb-6">
+                        <i class="fas fa-rocket text-2xl text-white"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">نمو مستمر</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        فرص تعلم وتطوير مهني. نمُّ مع الشركة وشارك في نجاحها.
+                    </p>
+                </div>
+                
+            </div>
+            
+            <!-- تقنيات نعمل بها -->
+            <div class="reveal mt-16 text-center">
+                <p class="text-slate-500 text-sm mb-6">التقنيات التي نعمل بها</p>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <span class="badge px-4 py-2 rounded-lg text-sm text-slate-300">React</span>
+                    <span class="badge px-4 py-2 rounded-lg text-sm text-slate-300">Next.js</span>
+                    <span class="badge px-4 py-2 rounded-lg text-sm text-slate-300">Tailwind</span>
+                    <span class="badge px-4 py-2 rounded-lg text-sm text-slate-300">Node.js</span>
+                    <span class="badge px-4 py-2 rounded-lg text-sm text-slate-300">Python</span>
+                    <span class="badge px-4 py-2 rounded-lg text-sm text-slate-300">Unity</span>
+                    <span class="badge px-4 py-2 rounded-lg text-sm text-slate-300">TensorFlow</span>
+                    <span class="badge px-4 py-2 rounded-lg text-sm text-slate-300">Figma</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== قسم الوظائف المفتوحة ========== -->
+    <section id="jobs" class="py-24 relative">
+        <div class="container mx-auto px-4">
+            <!-- عنوان القسم -->
+            <div class="text-center mb-16">
+                <div class="reveal inline-block badge px-4 py-1 rounded-full mb-4">
+                    <span class="text-sm text-cyan-400 font-semibold">Open Roles</span>
+                </div>
+                <h2 class="reveal text-4xl md:text-5xl font-black mb-4">
+                    التخصصات <span class="gradient-text">المطلوبة</span>
+                </h2>
+                <div class="reveal section-title-line w-24 mx-auto mb-4"></div>
+                <p class="reveal text-slate-400 text-lg max-w-2xl mx-auto">
+                    نبحث عن أشخاص شغوفين للانضمام إلى فريقنا في التخصصات التالية
+                </p>
+            </div>
+            
+            <!-- بطاقات الوظائف -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto">
+                
+                <!-- وظيفة 1: Frontend Developer -->
+                <div class="reveal job-card glass rounded-2xl p-8">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500 to-cyan-700 flex items-center justify-center">
+                            <i class="job-icon fas fa-code text-2xl text-white"></i>
+                        </div>
+                        <span class="remote-badge text-xs text-white font-bold px-3 py-1 rounded-full">
+                            <i class="fas fa-wifi ml-1"></i> عن بُعد
+                        </span>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold text-white mb-2">مطور واجهات أمامية</h3>
+                    <p class="text-cyan-400 text-sm font-semibold mb-4">Frontend Developer</p>
+                    
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        نبحث عن مطور واجهات مبدع لبناء تجارب مستخدم استثنائية باستخدام أحدث التقنيات.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full">React</span>
+                        <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full">Tailwind</span>
+                        <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full">JavaScript</span>
+                    </div>
+                    
+                    <a href="#apply" class="inline-flex items-center text-cyan-400 font-bold hover:text-cyan-300 transition group">
+                        <span>قدّم الآن</span>
+                        <i class="fas fa-arrow-left mr-2 group-hover:-translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+                
+                <!-- وظيفة 2: UI/UX Designer -->
+                <div class="reveal job-card glass rounded-2xl p-8" style="transition-delay: 0.1s;">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-violet-500 to-violet-700 flex items-center justify-center">
+                            <i class="job-icon fas fa-palette text-2xl text-white"></i>
+                        </div>
+                        <span class="remote-badge text-xs text-white font-bold px-3 py-1 rounded-full">
+                            <i class="fas fa-wifi ml-1"></i> عن بُعد
+                        </span>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold text-white mb-2">مصمم UI/UX</h3>
+                    <p class="text-violet-400 text-sm font-semibold mb-4">UI/UX Designer</p>
+                    
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        نريد مصمماً يحوّل الأفكار إلى واجهات جذابة وسهلة الاستخدام تأسر المستخدمين.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full">Figma</span>
+                        <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full">Adobe XD</span>
+                        <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full">Prototyping</span>
+                    </div>
+                    
+                    <a href="#apply" class="inline-flex items-center text-violet-400 font-bold hover:text-violet-300 transition group">
+                        <span>قدّم الآن</span>
+                        <i class="fas fa-arrow-left mr-2 group-hover:-translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+                
+                <!-- وظيفة 3: Game Developer -->
+                <div class="reveal job-card glass rounded-2xl p-8" style="transition-delay: 0.2s;">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-pink-500 to-violet-600 flex items-center justify-center">
+                            <i class="job-icon fas fa-gamepad text-2xl text-white"></i>
+                        </div>
+                        <span class="badge text-xs text-slate-300 font-bold px-3 py-1 rounded-full">
+                            <i class="fas fa-seedling ml-1"></i> مبتدئ
+                        </span>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold text-white mb-2">مطور ألعاب</h3>
+                    <p class="text-pink-400 text-sm font-semibold mb-4">Game Developer (Junior)</p>
+                    
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        فرصة رائعة للمبتدئين الشغوفين بصناعة الألعاب للتعلم والمشاركة في مشاريع حقيقية.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full">Unity</span>
+                        <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full">C#</span>
+                        <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full">Game Design</span>
+                    </div>
+                    
+                    <a href="#apply" class="inline-flex items-center text-pink-400 font-bold hover:text-pink-300 transition group">
+                        <span>قدّم الآن</span>
+                        <i class="fas fa-arrow-left mr-2 group-hover:-translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+                
+                <!-- وظيفة 4: AI Enthusiast -->
+                <div class="reveal job-card glass rounded-2xl p-8" style="transition-delay: 0.3s;">
+                    <div class="flex items-start justify-between mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500 to-violet-600 flex items-center justify-center">
+                            <i class="job-icon fas fa-brain text-2xl text-white"></i>
+                        </div>
+                        <span class="remote-badge text-xs text-white font-bold px-3 py-1 rounded-full">
+                            <i class="fas fa-wifi ml-1"></i> عن بُعد
+                        </span>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold text-white mb-2">مهتم بالذكاء الاصطناعي</h3>
+                    <p class="text-cyan-400 text-sm font-semibold mb-4">AI Enthusiast / Engineer</p>
+                    
+                    <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                        انضم إلينا لبناء حلول ذكية مبتكرة. نرحب بجميع المستويات الشغوفة بـ AI.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full">Python</span>
+                        <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full">TensorFlow</span>
+                        <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full">LLMs</span>
+                    </div>
+                    
+                    <a href="#apply" class="inline-flex items-center text-cyan-400 font-bold hover:text-cyan-300 transition group">
+                        <span>قدّم الآن</span>
+                        <i class="fas fa-arrow-left mr-2 group-hover:-translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+                
+            </div>
+            
+            <!-- ملاحظة -->
+            <div class="reveal text-center mt-12">
+                <p class="text-slate-500 text-sm">
+                    <i class="fas fa-info-circle ml-2 text-cyan-400"></i>
+                    لم تجد تخصصك؟ لا تقلق! أرسل لنا سيرتك الذاتية وسنتواصل معك عند توفر فرصة مناسبة.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== نموذج التقديم ========== -->
+    <section id="apply" class="py-24 relative">
+        <div class="container mx-auto px-4">
+            <!-- عنوان القسم -->
+            <div class="text-center mb-16">
+                <div class="reveal inline-block badge px-4 py-1 rounded-full mb-4">
+                    <span class="text-sm text-cyan-400 font-semibold">Application Form</span>
+                </div>
+                <h2 class="reveal text-4xl md:text-5xl font-black mb-4">
+                    قدّم <span class="gradient-text">طلبك الآن</span>
+                </h2>
+                <div class="reveal section-title-line w-24 mx-auto mb-4"></div>
+                <p class="reveal text-slate-400 text-lg max-w-2xl mx-auto">
+                    املأ النموذج التالي وسنتواصل معك في أقرب وقت ممكن
+                </p>
+            </div>
+            
+            <!-- النموذج -->
+            <div class="max-w-2xl mx-auto">
+                <div class="reveal glass rounded-3xl p-8 md:p-12 relative overflow-hidden">
+                    <!-- زخرفة خلفية -->
+                    <div class="absolute -top-20 -right-20 w-40 h-40 bg-violet-500 rounded-full opacity-10 blur-3xl"></div>
+                    <div class="absolute -bottom-20 -left-20 w-40 h-40 bg-cyan-500 rounded-full opacity-10 blur-3xl"></div>
+                    
+                    <!-- حالة النجاح -->
+                    <div id="successMessage" class="hidden text-center py-12">
+                        <div class="success-message inline-block w-24 h-24 rounded-full bg-gradient-to-br from-green-400 to-emerald-600 items-center justify-center mb-6 flex">
+                            <i class="fas fa-check text-5xl text-white"></i>
+                        </div>
+                        <h3 class="text-3xl font-bold text-white mb-4">تم إرسال طلبك بنجاح! 🎉</h3>
+                        <p class="text-slate-400 mb-6">
+                            شكراً لاهتمامك بالانضمام إلى فريق NEXUS.
+                            <br>
+                            سنراجع طلبك ونتواصل معك خلال 3-5 أيام عمل.
+                        </p>
+                        <button onclick="resetForm()" class="btn-outline text-white font-bold py-3 px-6 rounded-xl">
+                            <i class="fas fa-redo ml-2"></i>
+                            تقديم طلب آخر
+                        </button>
+                    </div>
+                    
+                    <!-- نموذج الإدخال -->
+                    <form id="applicationForm" class="space-y-6 relative z-10">
+                        <!-- الاسم الكامل -->
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-2 text-sm">
+                                <i class="fas fa-user ml-2 text-cyan-400"></i>
+                                الاسم الكامل <span class="text-red-400">*</span>
+                            </label>
+                            <input type="text" name="fullName" required
+                                   class="form-input w-full px-4 py-3 rounded-xl"
+                                   placeholder="مثال: أحمد بن علي">
+                        </div>
+                        
+                        <!-- التخصص -->
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-2 text-sm">
+                                <i class="fas fa-briefcase ml-2 text-violet-400"></i>
+                                التخصص المطلوب <span class="text-red-400">*</span>
+                            </label>
+                            <select name="specialization" required
+                                    class="form-input w-full px-4 py-3 rounded-xl">
+                                <option value="">اختر التخصص...</option>
+                                <option value="frontend">مطور واجهات أمامية (Frontend)</option>
+                                <option value="uiux">مصمم UI/UX</option>
+                                <option value="gamedev">مطور ألعاب</option>
+                                <option value="ai">مهتم بالذكاء الاصطناعي</option>
+                                <option value="other">تخصص آخر</option>
+                            </select>
+                        </div>
+                        
+                        <!-- رابط GitHub / Portfolio -->
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-2 text-sm">
+                                <i class="fab fa-github ml-2 text-cyan-400"></i>
+                                رابط GitHub أو معرض الأعمال <span class="text-red-400">*</span>
+                            </label>
+                            <input type="url" name="portfolio" required
+                                   class="form-input w-full px-4 py-3 rounded-xl"
+                                   placeholder="https://github.com/username"
+                                   dir="ltr">
+                        </div>
+                        
+                        <!-- البريد الإلكتروني -->
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-2 text-sm">
+                                <i class="fas fa-envelope ml-2 text-violet-400"></i>
+                                البريد الإلكتروني <span class="text-red-400">*</span>
+                            </label>
+                            <input type="email" name="email" required
+                                   class="form-input w-full px-4 py-3 rounded-xl"
+                                   placeholder="example@email.com"
+                                   dir="ltr">
+                        </div>
+                        
+                        <!-- نبذة عن المهارات -->
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-2 text-sm">
+                                <i class="fas fa-star ml-2 text-cyan-400"></i>
+                                نبذة عن مهاراتك وخبراتك <span class="text-red-400">*</span>
+                            </label>
+                            <textarea name="skills" required rows="5"
+                                      class="form-input w-full px-4 py-3 rounded-xl resize-none"
+                                      placeholder="أخبرنا عن نفسك، مهاراتك، مشاريعك السابقة، ولماذا تريد الانضمام إلى NEXUS..."></textarea>
+                            <p class="text-xs text-slate-500 mt-2">
+                                <span id="charCount">0</span> / 500 حرف
+                            </p>
+                        </div>
+                        
+                        <!-- زر الإرسال -->
+                        <button type="submit" id="submitBtn"
+                                class="btn-primary w-full text-white font-bold py-4 rounded-xl text-lg inline-flex items-center justify-center">
+                            <span>إرسال الطلب</span>
+                            <i class="fas fa-paper-plane mr-3"></i>
+                        </button>
+                        
+                        <p class="text-center text-xs text-slate-500">
+                            <i class="fas fa-lock ml-1"></i>
+                            معلوماتك محمية ولن يتم مشاركتها مع أي طرف ثالث
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== التذييل ========== -->
+    <footer class="py-12 border-t border-slate-800">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <!-- الشعار -->
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-cyan-400 flex items-center justify-center">
+                        <i class="fas fa-cube text-white"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-bold">NEXUS</h3>
+                        <p class="text-slate-500 text-xs">Building the Future</p>
+                    </div>
+                </div>
+                
+                <!-- حقوق النشر -->
+                <p class="text-slate-500 text-sm text-center">
+                    &copy; 2026 NEXUS. جميع الحقوق محفوظة.
+                </p>
+                
+                <!-- روابط التواصل -->
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <a href="#" class="w-10 h-10 rounded-xl glass flex items-center justify-center text-slate-400 hover:text-cyan-400 transition">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-xl glass flex items-center justify-center text-slate-400 hover:text-cyan-400 transition">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-xl glass flex items-center justify-center text-slate-400 hover:text-cyan-400 transition">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== JavaScript ========== -->
+    <script>
+        'use strict';
+        
+        // ========== قائمة الموبايل ==========
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.className = mobileMenu.classList.contains('hidden') ? 'fas fa-bars' : 'fas fa-times';
+        });
+        
+        // إغلاق القائمة عند النقر على رابط
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.querySelector('i').className = 'fas fa-bars';
+            });
+        });
+        
+        // ========== تأثير شريط التنقل عند التمرير ==========
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+        
+        // ========== تأثيرات الظهور عند التمرير ==========
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+        
+        revealElements.forEach(el => revealObserver.observe(el));
+        
+        // ========== Smooth Scroll ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href === '#' || href.length <= 1) return;
+                
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    const offset = 100;
+                    const targetPosition = target.offsetTop - offset;
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ========== عداد الأحرف في textarea ==========
+        const skillsTextarea = document.querySelector('textarea[name="skills"]');
+        const charCount = document.getElementById('charCount');
+        
+        skillsTextarea.addEventListener('input', (e) => {
+            const length = e.target.value.length;
+            charCount.textContent = length;
+            
+            if (length > 500) {
+                charCount.classList.add('text-red-400');
+                charCount.classList.remove('text-slate-500');
+            } else {
+                charCount.classList.remove('text-red-400');
+                charCount.classList.add('text-slate-500');
+            }
+        });
+        
+        // ========== معالجة نموذج التقديم ==========
+        const applicationForm = document.getElementById('applicationForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const successMessage = document.getElementById('successMessage');
+        
+        applicationForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // التحقق من البيانات
+            const formData = new FormData(applicationForm);
+            const data = Object.fromEntries(formData);
+            
+            // التحقق من صحة الرابط
+            try {
+                new URL(data.portfolio);
+            } catch {
+                showNotification('⚠️ يرجى إدخال رابط صحيح لـ GitHub أو معرض الأعمال', 'error');
+                return;
+            }
+            
+            // التحقق من طول النبذة
+            if (data.skills.length > 500) {
+                showNotification('⚠️ النبذة لا يجب أن تتجاوز 500 حرف', 'error');
+                return;
+            }
+            
+            // محاكاة الإرسال
+            const originalContent = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin ml-2"></i> <span>جاري الإرسال...</span>';
+            submitBtn.disabled = true;
+            
+            // تأخير محاكاة
+            await new Promise(resolve => setTimeout(resolve, 1500));
+            
+            // تسجيل البيانات (يمكن ربطها بـ API حقيقي)
+            console.log('📧 New Application:', data);
+            
+            // إظهار رسالة النجاح
+            applicationForm.classList.add('hidden');
+            successMessage.classList.remove('hidden');
+            successMessage.classList.add('flex', 'flex-col', 'items-center');
+            
+            // إشعار
+            showNotification('✅ تم إرسال طلبك بنجاح!', 'success');
+            
+            // استعادة الزر
+            submitBtn.innerHTML = originalContent;
+            submitBtn.disabled = false;
+        });
+        
+        // ========== إعادة تعيين النموذج ==========
+        function resetForm() {
+            applicationForm.reset();
+            applicationForm.classList.remove('hidden');
+            successMessage.classList.add('hidden');
+            successMessage.classList.remove('flex', 'flex-col', 'items-center');
+            charCount.textContent = '0';
+        }
+        
+        // ========== نظام الإشعارات ==========
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            
+            const colors = {
+                success: 'from-green-500 to-emerald-600',
+                error: 'from-red-500 to-rose-600',
+                info: 'from-cyan-500 to-violet-600'
+            };
+            
+            notification.className = `fixed top-24 left-1/2 -translate-x-1/2 bg-gradient-to-r ${colors[type]} text-white px-6 py-3 rounded-xl shadow-2xl z-[10000] transition-all duration-300 opacity-0 -translate-y-4`;
+            notification.innerHTML = `
+                <div class="flex items-center space-x-3 space-x-reverse">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i>
+                    <span class="font-semibold">${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // تفعيل الحركة
+            setTimeout(() => {
+                notification.classList.remove('opacity-0', '-translate-y-4');
+                notification.classList.add('opacity-100', 'translate-y-0');
+            }, 10);
+            
+            // إخفاء تلقائي
+            setTimeout(() => {
+                notification.classList.add('opacity-0', '-translate-y-4');
+                notification.classList.remove('opacity-100', 'translate-y-0');
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+        
+        // ========== تأثير Parallax خفيف على الأشكال ==========
+        document.addEventListener('mousemove', (e) => {
+            const shapes = document.querySelectorAll('.floating-shape');
+            const x = (e.clientX / window.innerWidth - 0.5) * 20;
+            const y = (e.clientY / window.innerHeight - 0.5) * 20;
+            
+            shapes.forEach((shape, index) => {
+                const speed = (index + 1) * 0.5;
+                shape.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+        
+        // ========== رسالة ترحيبية في Console ==========
+        console.log('%c🚀 NEXUS Careers Page', 'color: #22d3ee; font-size: 24px; font-weight: bold;');
+        console.log('%cPowered by NEXUS Team', 'color: #8b5cf6; font-size: 14px;');
+        console.log('%cهل تبحث عن فرصة للانضمام؟ قدّم الآن! 🎯', 'color: #a78bfa; font-size: 12px;');
+    </script>
+
+</body>
+</html>
+<!-- استبدل كل محتوى <style>...</style> بـ: -->
+<link rel="stylesheet" href="careers.css">
+
+<!-- حافظ فقط على Tailwind config -->
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    'nexus': {
+                        900: '#0a0e1a',
+                        800: '#0f172a',
+                        700: '#1e293b',
+                        600: '#334155',
+                        500: '#475569',
+                    },
+                    'cyan': {
+                        400: '#22d3ee',
+                        500: '#06b6d4',
+                        600: '#0891b2',
+                    },
+                    'violet': {
+                        400: '#a78bfa',
+                        500: '#8b5cf6',
+                        600: '#7c3aed',
+                    }
+                },
+                fontFamily: {
+                    'tajawal': ['Tajawal', 'sans-serif'],
+                    'cairo': ['Cairo', 'sans-serif'],
+                }
+            }
+        }
+    }
+</script>
+<!-- مثال على استخدام الفئات الجديدة -->
+
+<!-- بطاقة وظيفة مع تأثير 3D -->
+<div class="job-card card-3d glass rounded-2xl p-8">
+    <!-- المحتوى -->
+</div>
+
+<!-- حقل نموذج مع Label متحرك -->
+<div class="relative">
+    <input type="text" placeholder=" " class="form-input w-full px-4 py-3 rounded-xl peer">
+    <label class="form-label-animated absolute top-3 right-4 text-slate-400 pointer-events-none">
+        الاسم الكامل
+    </label>
+</div>
+
+<!-- زر مع تأثير Shimmer -->
+<button class="btn-primary shimmer text-white font-bold py-4 px-8 rounded-xl">
+    <span>قدّم الآن</span>
+    <i class="fas fa-arrow-left mr-2"></i>
+</button>
